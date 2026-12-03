@@ -17,7 +17,7 @@ repos:
         stages: [pre-commit]
         exclude: ^tests/ ^assets/ *.txt
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.16.10
+    rev: v0.17.6
     hooks:
       - id: ruff-check
         stages: [pre-commit]
@@ -35,13 +35,13 @@ repos:
         pass_filenames: false
         always_run: true
   - repo: https://github.com/kynan/nbstripout
-    rev: 0.9.1
+    rev: 0.9.2
     hooks:
       - id: nbstripout
         args: [--keep-id]
         exclude: ^examples/NanoPhyling-MiniPhyling/lab_examples/.*\.ipynb$
   - repo: https://github.com/compilerla/conventional-pre-commit
-    rev: v4.4.0
+    rev: v4.5.0
     hooks:
       - id: conventional-pre-commit
         stages: [commit-msg]
