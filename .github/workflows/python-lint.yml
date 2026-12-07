@@ -13,18 +13,18 @@ jobs:
 
         steps:
             - name: Checkout repository
-              uses: actions/checkout@v4
+              uses: actions/checkout@v7
 
             - name: Lint with ruff
               uses: astral-sh/ruff-action@v4.1.0
               with:
-                version: "0.16.10"
+                version: "0.17.6"
                 args: check
 
             - name: Format with ruff
               uses: astral-sh/ruff-action@v4.1.0
               with:
-                version: "0.16.10"
+                version: "0.17.6"
                 args: format --check
 
     python-test:
@@ -32,19 +32,18 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                python-version: ["3.10", "3.13", "3.15"]
+                python-version: ["3.10", "3.14", "3.15"]
 
         steps:
             - name: Checkout repository
-              uses: actions/checkout@v4
+              uses: actions/checkout@v7
               with:
                 fetch-depth: 0
 
             - name: Set up Python ${{ matrix.python-version }}
-              uses: actions/setup-python@v5
+              uses: actions/setup-python@v7
               with:
                 python-version: ${{ matrix.python-version }}
-                allow-prereleases: true
 
             - name: Install the package and test dependencies
               run: |
