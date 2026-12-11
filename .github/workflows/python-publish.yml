@@ -107,10 +107,12 @@ jobs:
           merge-multiple: true
           path: dist/
 
+      # Sigstore attestations off: Rekor rejects too many of our 25 sequential writes (one per dist file)
       - name: Publish release distributions to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
         with:
           packages-dir: dist/
+          attestations: false
 
   testpypi-publish:
     runs-on: ubuntu-latest
@@ -140,3 +142,4 @@ jobs:
           packages-dir: dist/
           repository-url: https://test.pypi.org/legacy/
           skip-existing: true
+          attestations: false
